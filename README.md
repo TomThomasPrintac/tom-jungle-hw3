@@ -3,6 +3,8 @@
 A jungle website built with HTML, CSS and JavaScript (external CSS and external JS).
 Click an animal, or press its key, and hear it call. Background music starts when the page loads.
 
+**Live site:** https://tomthomasprintac.github.io/tom-jungle-hw3/
+
 ## How to open it
 
 Open `index.html` in a browser. Most browsers block music until the visitor clicks once,
