@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tom's Jungle: click an animal, or press its key, and hear it call.">
+  <title>Tom Jungle</title>
+  <link rel="icon" href="./images/leaf.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Lilita One for titles, Nunito for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+  <!-- ===== Entry gate =====
+       Browsers block music until the visitor clicks once.
+       script.js shows this screen only if the music could not start by itself. -->
+  <div class="gate" id="gate" hidden>
+    <img class="leaf gate-leaf-left" src="./images/leaf-hanging.svg" alt="">
+    <img class="leaf gate-leaf-right" src="./images/leaf-hanging.svg" alt="">
+    <div class="gate-box">
+      <p class="kicker">Shhh...</p>
+      <h2>The jungle is asleep</h2>
+      <p>Your browser keeps sites quiet until you say hello.</p>
+      <button class="btn btn-primary btn-big" id="enter-btn" type="button">Enter the jungle</button>
+      <p class="hint">or press any key</p>
+    </div>
+  </div>
+
+  <!-- ===== Top: hero ===== -->
+  <header class="hero" id="top">
+    <nav class="top-nav">
+      <a class="logo" href="#top">
+        <img src="./images/leaf.svg" alt="">
+        <span>Tom's Jungle</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#animals">Animals</a></li>
+        <li><a href="#game">Game</a></li>
+        <li><a href="#keys">Keyboard</a></li>
+      </ul>
+
+      <!-- background music controls -->
+      <div class="music-control">
+        <button class="music-btn" id="music-btn" type="button" aria-pressed="false" title="Music on / off (Space)">
+          <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="music-label">Music off</span>
+        </button>
+        <label class="volume" for="volume">
+          <span class="visually-hidden">Music volume</span>
+          <input type="range" id="volume" min="0" max="100" value="40">
+        </label>
+      </div>
+    </nav>
+
+    <div class="hero-text">
+      <p class="kicker">Client side &middot; Homework 3</p>
+      <h1>Welcome to <span>Tom's Jungle</span></h1>
+      <p class="lead">Nine animals live here. Click one, or press its key, and it will answer you.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#animals">Meet the animals</a>
+        <button class="btn btn-ghost" id="random-btn" type="button">Random call</button>
+        <button class="btn btn-ghost" id="chorus-btn" type="button">Jungle roll call</button>
+      </div>
+    </div>
+
+    <!-- decorations: hanging leaves + fireflies (the fireflies are created in script.js) -->
+    <img class="leaf hero-leaf-1" src="./images/leaf-hanging.svg" alt="">
+    <img class="leaf hero-leaf-2" src="./images/leaf-hanging.svg" alt="">
+    <img class="leaf hero-leaf-3" src="./images/leaf-hanging.svg" alt="">
+    <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+  </header>
+
+  <!-- ===== Middle: content ===== -->
+  <main>
+
+    <!-- The animals -->
+    <section class="animals" id="animals">
+      <div class="section-head">
+        <h2>Meet the animals</h2>
+        <p class="status" id="status" aria-live="polite">The jungle is quiet. Click an animal to wake it up.</p>
+        <ul class="stats">
+          <li>Calls heard <strong id="total-calls">0</strong></li>
+          <li>Jungle favourite <strong id="favourite">-</strong></li>
+        </ul>
+      </div>
+
+      <div class="animal-grid">
+
+        <article class="animal-card" data-key="l" tabindex="0" aria-label="Lion. Press L.">
+          <figure>
+            <img src="./images/lion.jpg" alt="A male lion with a big mane resting on a rock">
+            <kbd class="key-badge">L</kbd>
+            <span class="play-count" title="Times played">0</span>
+          </figure>
+          <div class="card-body">
+            <h3>Lion <span class="call">Roar</span></h3>
+            <p class="fact">A lion's roar can be heard up to 8 km away.</p>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="animal-card" data-key="t" tabindex="0" aria-label="Tiger. Press T.">
+          <figure>
+            <img src="./images/tiger.jpg" alt="A Bengal tiger walking through tall grass">
+            <kbd class="key-badge">T</kbd>
+            <span class="play-count" title="Times played">0</span>
+          </figure>
+          <div class="card-body">
+            <h3>Tiger <span class="call">Growl</span></h3>
+            <p class="fact">No two tigers have the same stripes, just like fingerprints.</p>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="animal-card" data-key="e" tabindex="0" aria-label="Elephant. Press E.">
+          <figure>
+            <img src="./images/elephant.jpg" alt="An Asian elephant with long tusks in the forest">
+            <kbd class="key-badge">E</kbd>
+            <span class="play-count" title="Times played">0</span>
+          </figure>
+          <div class="card-body">
+            <h3>Elephant <span class="call">Trumpet</span></h3>
+            <p class="fact">Elephants can pick up rumbles through the ground with their feet.</p>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="animal-card" data-key="m" tabindex="0" aria-label="Howler monkey. Press M.">
+          <figure>
+            <img src="./images/monkey.jpg" alt="A black howler monkey sitting on a branch">
+            <kbd class="key-badge">M</kbd>
+            <span class="play-count" title="Times played">0</span>
+          </figure>
+          <div class="card-body">
+            <h3>Monkey <span class="call">Howl</span></h3>
+            <p class="fact">Howler monkeys are among the loudest land animals on Earth.</p>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="animal-card" data-key="p" tabindex="0" aria-label="Parrot. Press P.">
+          <figure>
+            <img src="./images/parrot.jpg" alt="A red, yellow and blue scarlet macaw on a branch">
+            <kbd class="key-badge">P</kbd>
+            <span class="play-count" title="Times played">0</span>
+          </figure>
+          <div class="card-body">
+            <h3>Parrot <span class="call">Squawk</span></h3>
+            <p class="fact">Scarlet macaws usually stay with one partner for life.</p>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="animal-card" data-key="f" tabindex="0" aria-label="Frog. Press F.">
+          <figure>
+            <img src="./images/frog.jpg" alt="A green red-eyed tree frog on a leaf">
+            <kbd class="key-badge">F</kbd>
+            <span class="play-count" title="Times played">0</span>
+          </figure>
+          <div class="card-body">
+            <h3>Frog <span class="call">Croak</span></h3>
+            <p class="fact">The red-eyed tree frog flashes its eyes to startle hungry predators.</p>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="animal-card" data-key="h" tabindex="0" aria-label="Hyena. Press H.">
+          <figure>
+            <img src="./images/hyena.jpg" alt="A spotted hyena standing in the bushes">
+            <kbd class="key-badge">H</kbd>
+            <span class="play-count" title="Times played">0</span>
+          </figure>
+          <div class="card-body">
+            <h3>Hyena <span class="call">Giggle</span></h3>
+            <p class="fact">The famous "laugh" usually means the hyena is frustrated, not happy.</p>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="animal-card" data-key="k" tabindex="0" aria-label="Kookaburra. Press K.">
+          <figure>
+            <img src="./images/kookaburra.jpg" alt="A laughing kookaburra perched on a dry branch">
+            <kbd class="key-badge">K</kbd>
+            <span class="play-count" title="Times played">0</span>
+          </figure>
+          <div class="card-body">
+            <h3>Kookaburra <span class="call">Laugh</span></h3>
+            <p class="fact">Its loud laugh tells other birds: this part of the forest is taken.</p>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="animal-card" data-key="o" tabindex="0" aria-label="Owl. Press O.">
+          <figure>
+            <img src="./images/owl.jpg" alt="A tawny owl on a branch at night">
+            <kbd class="key-badge">O</kbd>
+            <span class="play-count" title="Times played">0</span>
+          </figure>
+          <div class="card-body">
+            <h3>Owl <span class="call">Hoot</span></h3>
+            <p class="fact">"Twit-twoo" is really a duet: she calls "ke-wick", he answers "hoo".</p>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- The game -->
+    <section class="game" id="game">
+      <div class="game-panel">
+        <div class="game-intro">
+          <p class="kicker">Mini game</p>
+          <h2>Who's calling?</h2>
+          <p>The jungle plays a mystery sound. Guess which animal made it: click its picture or press its key.
+            There are 5 rounds. How many can you get right?</p>
+          <button class="btn btn-primary btn-big" id="start-btn" type="button">Start the game</button>
+        </div>
+
+        <ul class="score-cards">
+          <li>
+            <span class="score-label">Best score</span>
+            <span class="score-value" id="best-score">0/5</span>
+          </li>
+          <li>
+            <span class="score-label">Last game</span>
+            <span class="score-value" id="last-score">-</span>
+          </li>
+          <li class="score-wide">
+            <span class="score-label">Ranger says</span>
+            <span class="score-text" id="game-verdict">Nobody has played yet. Will you be the first?</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The keyboard map -->
+    <section class="keys" id="keys">
+      <div class="section-head">
+        <h2>Play with your keyboard</h2>
+        <p>Every animal has its own key. The keys light up while you play, and you can click them too.
+          It works even when your keyboard is set to Hebrew.</p>
+      </div>
+
+      <div class="keyboard" id="keyboard">
+        <div class="kb-row">
+          <kbd data-key="q">Q</kbd><kbd data-key="w">W</kbd>
+          <kbd class="animal-key" data-key="e">E<small>Elephant</small></kbd>
+          <kbd data-key="r">R</kbd>
+          <kbd class="animal-key" data-key="t">T<small>Tiger</small></kbd>
+          <kbd data-key="y">Y</kbd><kbd data-key="u">U</kbd><kbd data-key="i">I</kbd>
+          <kbd class="animal-key" data-key="o">O<small>Owl</small></kbd>
+          <kbd class="animal-key" data-key="p">P<small>Parrot</small></kbd>
+        </div>
+        <div class="kb-row">
+          <kbd data-key="a">A</kbd><kbd data-key="s">S</kbd><kbd data-key="d">D</kbd>
+          <kbd class="animal-key" data-key="f">F<small>Frog</small></kbd>
+          <kbd data-key="g">G</kbd>
+          <kbd class="animal-key" data-key="h">H<small>Hyena</small></kbd>
+          <kbd data-key="j">J</kbd>
+          <kbd class="animal-key" data-key="k">K<small>Kooka&shy;burra</small></kbd>
+          <kbd class="animal-key" data-key="l">L<small>Lion</small></kbd>
+        </div>
+        <div class="kb-row">
+          <kbd data-key="z">Z</kbd><kbd data-key="x">X</kbd><kbd data-key="c">C</kbd>
+          <kbd data-key="v">V</kbd><kbd data-key="b">B</kbd><kbd data-key="n">N</kbd>
+          <kbd class="animal-key" data-key="m">M<small>Monkey</small></kbd>
+        </div>
+        <div class="kb-row">
+          <kbd class="wide-key" data-key="escape">Esc<small>Silence</small></kbd>
+          <kbd class="space-key" data-key="space">Space<small>Music on / off</small></kbd>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Bottom: footer ===== -->
+  <footer class="site-footer">
+    <p>Made with leaves and a lot of noise by <strong>Tom-Thomas Printac</strong> &middot; Web course, homework 3</p>
+
+    <details class="credits">
+      <summary>Photo and sound credits</summary>
+      <p>All photos and sounds come from Wikimedia Commons under free licenses.
+        Photos were cropped and sounds were trimmed for this site.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Animal</th><th>Photo</th><th>Sound</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lion</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener">Giles Laurent</a>, CC BY-SA 4.0</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg" target="_blank" rel="noopener">த*உழவன்</a>, public domain</td>
+            </tr>
+            <tr>
+              <td>Tiger</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg" target="_blank" rel="noopener">Charles J. Sharp</a>, CC BY-SA 4.0</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav" target="_blank" rel="noopener">schots</a>, CC0</td>
+            </tr>
+            <tr>
+              <td>Elephant</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg" target="_blank" rel="noopener">Yathin S Krishnappa</a>, CC BY-SA 3.0</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg" target="_blank" rel="noopener">தகவலுழவன்</a>, CC0</td>
+            </tr>
+            <tr>
+              <td>Monkey</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Panamanian_Male_Adult_Howler_Monkey.jpg" target="_blank" rel="noopener">Ariel Rodriguez-Vargas</a>, CC BY 4.0</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Howler_monkey.ogg" target="_blank" rel="noopener">David O'Hara</a>, CC BY 3.0</td>
+            </tr>
+            <tr>
+              <td>Parrot</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_Copan.jpg" target="_blank" rel="noopener">Charles J. Sharp</a>, CC BY-SA 4.0</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Scarlet_macaw_01.wav" target="_blank" rel="noopener">Ganesh Mohan T</a>, CC BY-SA 4.0</td>
+            </tr>
+            <tr>
+              <td>Frog</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Red_eyed_tree_frog_edit2.jpg" target="_blank" rel="noopener">Carey James Balboa</a>, public domain</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga" target="_blank" rel="noopener">MichaeltheFox8621</a>, CC BY-SA 4.0</td>
+            </tr>
+            <tr>
+              <td>Hyena</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Spotted_hyena_(Crocuta_crocuta).jpg" target="_blank" rel="noopener">Charles J. Sharp</a>, CC BY-SA 4.0</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Giggling_call_of_a_spotted_hyena_(Crocuta_crocuta)_-_1472-6785-10-9-S4.oga" target="_blank" rel="noopener">Mathevon et al.</a>, CC BY 2.0</td>
+            </tr>
+            <tr>
+              <td>Kookaburra</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Laughing_Kookaburra_1.jpg" target="_blank" rel="noopener">Paul Weber</a>, CC BY 4.0</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:LaughingKookaburra.ogg" target="_blank" rel="noopener">Kuco</a>, public domain</td>
+            </tr>
+            <tr>
+              <td>Owl</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg" target="_blank" rel="noopener">Martin Mecnarowski</a>, CC BY-SA 3.0</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga" target="_blank" rel="noopener">Vianney Bajart</a>, CC BY-SA 4.0</td>
+            </tr>
+            <tr>
+              <td>Background</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Monteverde_bosque.jpg" target="_blank" rel="noopener">Haakon S. Krohn</a>, CC BY-SA 3.0</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_01_Introduction_et_marche_royale_du_lion.ogg" target="_blank" rel="noopener">Saint-Sa&euml;ns, "Royal March of the Lion"</a>, CC BY-SA 2.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <a class="back-top" href="#top">Back to the treetops</a>
+  </footer>
+
+  <!-- ===== Floating elements ===== -->
+
+  <!-- live game bar: visible only while a game is running -->
+  <div class="game-hud" id="game-hud" hidden>
+    <ol class="round-dots" id="round-dots" aria-label="Rounds">
+      <li></li><li></li><li></li><li></li><li></li>
+    </ol>
+    <p class="hud-message" id="hud-message" aria-live="polite">Listen...</p>
+    <p class="hud-score">Score <strong id="hud-score">0</strong></p>
+    <div class="hud-actions">
+      <button class="btn btn-small btn-primary" id="replay-btn" type="button">Hear it again</button>
+      <button class="btn btn-small btn-ghost" id="quit-btn" type="button">Quit</button>
+    </div>
+  </div>
+
+  <!-- short messages, for example when a key has no animal -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- External JavaScript (at the end, so all the elements above already exist) -->
+  <script src="./script.js"></script>
+</body>
+
+</html>

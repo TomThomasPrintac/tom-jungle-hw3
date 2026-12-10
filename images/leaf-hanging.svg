@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+  <!-- The same leaf, hanging down (stem at the top) -->
+  <defs>
+    <linearGradient id="leafFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fd16a"/>
+      <stop offset="0.55" stop-color="#3f9a4a"/>
+      <stop offset="1" stop-color="#1b5e30"/>
+    </linearGradient>
+    <!-- black shapes in the mask cut the "splits" out of the leaf -->
+    <mask id="splits">
+      <rect width="240" height="320" fill="#fff"/>
+      <path d="M0 92 L113 150 L0 118 Z" fill="#000"/>
+      <path d="M0 160 L113 196 L0 186 Z" fill="#000"/>
+      <path d="M8 228 L113 240 L18 254 Z" fill="#000"/>
+      <path d="M240 78 L127 140 L240 104 Z" fill="#000"/>
+      <path d="M240 148 L127 186 L240 174 Z" fill="#000"/>
+      <path d="M232 222 L127 232 L222 248 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g transform="rotate(180 120 160)">
+  <g mask="url(#splits)">
+    <path d="M120 312 C52 296 8 236 10 160 C12 88 60 26 120 14 C180 26 228 88 230 160 C232 236 188 296 120 312 Z" fill="url(#leafFill)"/>
+  </g>
+  <path d="M120 318 C117 230 117 120 120 20" stroke="#164d26" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

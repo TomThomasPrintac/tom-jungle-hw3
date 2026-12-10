@@ -1,0 +1,1268 @@
+/* =========================================================
+   Tom's Jungle - styles.css
+   1. Colours and base
+   2. Shared pieces (buttons, kicker, section heads, leaves)
+   3. Entry gate
+   4. Hero (top)
+   5. Animal cards
+   6. Game section + live game bar
+   7. Keyboard map
+   8. Footer and toast
+   9. Animations
+   10. Responsive (media queries)
+   ========================================================= */
+
+
+/* ---------- 1. Colours and base ---------- */
+
+:root {
+  --night: #08170f;
+  --deep: #0f271a;
+  --moss: #18402a;
+  --leaf: #3f9a4a;
+  --mango: #ffb347;
+  --mango-dark: #c97a14;
+  --hibiscus: #ff5e7e;
+  --success: #6fdc7e;
+  --cream: #fff4dc;
+  --text: #e6f0e3;
+  --muted: #a3bba8;
+  --card-radius: 24px;
+  --title-font: "Lilita One", "Trebuchet MS", sans-serif;
+  --text-font: "Nunito", "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--text-font);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--night);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--title-font);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  color: var(--cream);
+  margin: 0;
+}
+
+a {
+  color: var(--mango);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* text that only screen readers read */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mango);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 2. Shared pieces ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--text-font);
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background-color: var(--mango);
+  color: var(--night);
+  box-shadow: 0 5px 0 var(--mango-dark);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 7px 0 var(--mango-dark), 0 12px 30px rgba(255, 179, 71, 0.3);
+}
+
+.btn-ghost {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 244, 220, 0.35);
+  color: var(--cream);
+}
+
+.btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* the roll call button while it is running */
+.btn-ghost.running {
+  border-color: var(--hibiscus);
+  color: var(--hibiscus);
+}
+
+.btn-big {
+  padding: 16px 34px;
+  font-size: 1.15rem;
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--mango);
+}
+
+.section-head {
+  max-width: 760px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.section-head h2 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  margin-bottom: 12px;
+}
+
+.section-head p {
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+/* the leaf drawing, used in a few places */
+.leaf {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: top center;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45)) saturate(0.85);
+}
+
+
+/* ---------- 3. Entry gate ---------- */
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, rgba(8, 23, 15, 0.7), rgba(8, 23, 15, 0.97) 70%),
+    url("./images/jungle-bg.jpg") center / cover;
+  transition: opacity 0.6s;
+}
+
+/* display: flex above would beat the hidden attribute, so we say it again */
+.gate[hidden] {
+  display: none;
+}
+
+/* the gate fades out before it is hidden */
+.gate.closing {
+  opacity: 0;
+}
+
+.gate-box h2 {
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  margin-bottom: 12px;
+}
+
+.gate-box p {
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+.gate-box .hint {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+}
+
+.gate-leaf-left {
+  width: 220px;
+  top: -40px;
+  left: 2%;
+  transform: rotate(-28deg);
+  animation: sway 6s ease-in-out infinite;
+}
+
+.gate-leaf-right {
+  width: 260px;
+  top: -50px;
+  right: 2%;
+  transform: rotate(24deg);
+  animation: sway 7s ease-in-out infinite reverse;
+}
+
+
+/* ---------- 4. Hero (top) ---------- */
+
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(8, 23, 15, 0.55) 0%, rgba(8, 23, 15, 0.35) 45%, var(--night) 100%),
+    url("./images/jungle-bg.jpg") center / cover;
+}
+
+.top-nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 5%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--title-font);
+  font-size: 1.6rem;
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.logo img {
+  width: 34px;
+  transform: rotate(-20deg);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--cream);
+  font-weight: 800;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--mango);
+  border-color: var(--mango);
+}
+
+.music-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background-color: rgba(8, 23, 15, 0.55);
+  border: 1px solid rgba(255, 244, 220, 0.18);
+}
+
+.music-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--cream);
+  font-family: var(--text-font);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.music-btn.on {
+  background-color: var(--mango);
+  color: var(--night);
+}
+
+/* four small bars that dance while the music plays */
+.equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+
+.equalizer i {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: currentColor;
+}
+
+.music-btn.on .equalizer i {
+  animation: bounce-bar 0.9s ease-in-out infinite;
+}
+
+.music-btn.on .equalizer i:nth-child(2) { animation-delay: 0.15s; }
+.music-btn.on .equalizer i:nth-child(3) { animation-delay: 0.3s; }
+.music-btn.on .equalizer i:nth-child(4) { animation-delay: 0.45s; }
+
+.volume input {
+  width: 90px;
+  accent-color: var(--mango);
+  cursor: pointer;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  padding: 40px 6% 90px;
+  max-width: 900px;
+  text-align: center;
+}
+
+.hero-text h1 {
+  font-size: clamp(3rem, 9vw, 6.6rem);
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.55);
+}
+
+.hero-text h1 span {
+  display: block;
+  color: var(--mango);
+}
+
+.lead {
+  max-width: 560px;
+  margin: 22px auto 34px;
+  font-size: 1.2rem;
+  color: var(--cream);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-leaf-1 {
+  width: 210px;
+  top: -40px;
+  left: -95px;
+  transform: rotate(-38deg);
+  animation: sway 6s ease-in-out infinite;
+}
+
+.hero-leaf-2 {
+  width: 120px;
+  top: -70px;
+  right: 30%;
+  transform: rotate(10deg);
+  opacity: 0.7;
+  animation: sway 8s ease-in-out infinite reverse;
+}
+
+.hero-leaf-3 {
+  width: 240px;
+  top: -20px;
+  right: -120px;
+  transform: rotate(40deg);
+  animation: sway 7s ease-in-out infinite;
+}
+
+/* fireflies: script.js creates the <span> elements and places them */
+.fireflies {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #fff3a8;
+  box-shadow: 0 0 10px 3px rgba(255, 230, 120, 0.7);
+  opacity: 0;
+  animation: firefly 8s ease-in-out infinite;
+}
+
+
+/* ---------- 5. Animal cards ---------- */
+
+/* soft light spots behind the content, like sun coming through the trees */
+main {
+  display: block;
+  background-image:
+    radial-gradient(700px circle at 8% 900px, rgba(63, 154, 74, 0.14), transparent),
+    radial-gradient(600px circle at 92% 1700px, rgba(255, 179, 71, 0.07), transparent),
+    radial-gradient(700px circle at 15% 2600px, rgba(63, 154, 74, 0.12), transparent);
+}
+
+.animals {
+  padding: 40px 5% 90px;
+}
+
+.status {
+  min-height: 1.6em;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.status strong {
+  color: var(--mango);
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.stats li {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.stats strong {
+  margin-left: 6px;
+  color: var(--cream);
+}
+
+.animal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.animal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: linear-gradient(160deg, var(--moss), var(--deep));
+  border: 1px solid rgba(255, 244, 220, 0.08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.animal-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 179, 71, 0.45);
+}
+
+.animal-card figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.animal-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.animal-card:hover img {
+  transform: scale(1.06);
+}
+
+/* the key letter looks like a real key cap */
+.key-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: var(--mango);
+  color: var(--night);
+  font-family: var(--title-font);
+  font-size: 1.5rem;
+  box-shadow: 0 4px 0 var(--mango-dark);
+}
+
+.play-count {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background-color: rgba(8, 23, 15, 0.7);
+  color: var(--cream);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.play-count::before {
+  content: "\266B  ";
+  color: var(--mango);
+}
+
+.card-body {
+  padding: 18px 22px 26px;
+}
+
+.card-body h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 1.8rem;
+}
+
+.call {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 94, 126, 0.15);
+  color: var(--hibiscus);
+  font-family: var(--text-font);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.fact {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* sound bars at the bottom of the card, shown while it plays */
+.sound-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  height: 22px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.sound-wave i {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--mango);
+}
+
+/* ----- card states (classes added by script.js) ----- */
+
+/* the animal that is calling right now */
+.animal-card.playing {
+  border-color: var(--mango);
+  box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.35), 0 20px 50px rgba(255, 179, 71, 0.22);
+}
+
+.animal-card.playing img {
+  animation: shake 0.5s ease-in-out 2;
+}
+
+.animal-card.playing .sound-wave {
+  opacity: 1;
+}
+
+.animal-card.playing .sound-wave i {
+  animation: bounce-bar 0.7s ease-in-out infinite;
+}
+
+.animal-card.playing .sound-wave i:nth-child(2n) { animation-delay: 0.2s; }
+.animal-card.playing .sound-wave i:nth-child(3n) { animation-delay: 0.35s; }
+
+/* a short "press" when clicked or when its key is pressed */
+.animal-card.pressed {
+  transform: scale(0.96);
+}
+
+/* game feedback */
+.animal-card.correct {
+  border-color: var(--success);
+  box-shadow: 0 0 0 5px rgba(111, 220, 126, 0.45), 0 20px 50px rgba(111, 220, 126, 0.25);
+}
+
+.animal-card.wrong {
+  border-color: var(--hibiscus);
+  box-shadow: 0 0 0 5px rgba(255, 94, 126, 0.45);
+  animation: wobble 0.4s ease-in-out 2;
+}
+
+/* while the game runs: no counters (they could give hints)
+   and no fun facts, so all the animals fit on the screen */
+body.game-on .play-count {
+  visibility: hidden;
+}
+
+body.game-on .fact {
+  display: none;
+}
+
+
+/* ---------- 6. Game section + live game bar ---------- */
+
+.game {
+  padding: 30px 5% 100px;
+}
+
+.game-panel {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 50px;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 179, 71, 0.16), transparent 45%),
+    linear-gradient(135deg, var(--moss), var(--deep));
+  border: 1px solid rgba(255, 244, 220, 0.1);
+}
+
+.game-intro {
+  flex: 1.2;
+}
+
+.game-intro h2 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.game-intro p {
+  color: var(--muted);
+  margin: 14px 0 28px;
+}
+
+.score-cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.score-cards li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background-color: rgba(8, 23, 15, 0.45);
+}
+
+.score-cards .score-wide {
+  grid-column: 1 / -1;
+}
+
+.score-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.score-value {
+  font-family: var(--title-font);
+  font-size: 2.6rem;
+  color: var(--mango);
+  line-height: 1;
+}
+
+.score-text {
+  color: var(--cream);
+  font-weight: 600;
+}
+
+/* the live game bar, fixed at the bottom of the screen */
+.game-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: min(820px, calc(100% - 32px));
+  padding: 14px 18px 14px 24px;
+  border-radius: 22px;
+  background-color: rgba(8, 23, 15, 0.92);
+  border: 1px solid rgba(255, 179, 71, 0.5);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  transform: translateX(-50%);
+  animation: slide-up 0.35s ease-out;
+}
+
+.game-hud[hidden] {
+  display: none;
+}
+
+.round-dots {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.round-dots li {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.round-dots li.current {
+  background-color: var(--mango);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.round-dots li.right {
+  background-color: var(--success);
+}
+
+.round-dots li.missed {
+  background-color: var(--hibiscus);
+}
+
+.hud-message {
+  flex: 1;
+  margin: 0;
+  font-weight: 800;
+  color: var(--cream);
+}
+
+.hud-score {
+  margin: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hud-score strong {
+  font-family: var(--title-font);
+  font-size: 1.5rem;
+  color: var(--mango);
+}
+
+.hud-actions {
+  display: flex;
+  gap: 8px;
+}
+
+
+/* ---------- 7. Keyboard map ---------- */
+
+.keys {
+  padding: 30px 5% 110px;
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 28px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 244, 220, 0.08);
+}
+
+.kb-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* shift the rows a little, like a real keyboard */
+.kb-row:nth-child(2) { margin-left: 30px; }
+.kb-row:nth-child(3) { margin-left: 60px; }
+
+.keyboard kbd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 12px;
+  background-color: var(--deep);
+  border: 1px solid rgba(255, 244, 220, 0.1);
+  box-shadow: 0 5px 0 #040c08;
+  color: var(--muted);
+  font-family: var(--title-font);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+}
+
+.keyboard kbd small {
+  margin-top: 5px;
+  font-family: var(--text-font);
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.keyboard .animal-key,
+.keyboard .wide-key,
+.keyboard .space-key {
+  background-color: var(--moss);
+  color: var(--cream);
+  border-color: rgba(255, 179, 71, 0.45);
+}
+
+.keyboard .animal-key small {
+  color: var(--mango);
+}
+
+.keyboard .wide-key {
+  width: 110px;
+}
+
+.keyboard .space-key {
+  width: 380px;
+}
+
+/* a key that was just pressed (added by script.js) */
+.keyboard kbd.lit {
+  background-color: var(--mango);
+  color: var(--night);
+  box-shadow: 0 1px 0 #040c08, 0 0 24px rgba(255, 179, 71, 0.6);
+  transform: translateY(4px);
+}
+
+.keyboard kbd.lit small {
+  color: var(--night);
+}
+
+
+/* ---------- 8. Footer and toast ---------- */
+
+.site-footer {
+  padding: 50px 5% 120px;
+  text-align: center;
+  background-color: #050f0a;
+  border-top: 1px solid rgba(255, 244, 220, 0.08);
+  color: var(--muted);
+}
+
+.site-footer strong {
+  color: var(--cream);
+}
+
+.credits {
+  max-width: 900px;
+  margin: 24px auto;
+  text-align: left;
+}
+
+.credits summary {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 220, 0.25);
+  color: var(--cream);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.credits p {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.credits table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.credits th,
+.credits td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 244, 220, 0.08);
+}
+
+.credits th {
+  color: var(--cream);
+  text-align: left;
+}
+
+.back-top {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 800;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 120;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background-color: var(--cream);
+  color: var(--night);
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -20px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* ---------- 9. Animations ---------- */
+
+@keyframes sway {
+  0%, 100% { rotate: -4deg; }
+  50% { rotate: 4deg; }
+}
+
+@keyframes bounce-bar {
+  0%, 100% { height: 4px; }
+  50% { height: 100%; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0) scale(1.06); }
+  25% { transform: rotate(-2deg) scale(1.08); }
+  75% { transform: rotate(2deg) scale(1.08); }
+}
+
+@keyframes wobble {
+  0%, 100% { translate: 0; }
+  25% { translate: -8px; }
+  75% { translate: 8px; }
+}
+
+@keyframes firefly {
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  50% { opacity: 0.4; transform: translate(30px, -40px); }
+  80% { opacity: 1; transform: translate(-20px, -70px); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translate(-50%, 30px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* visitors who asked their computer for less motion get a calm jungle */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* ---------- 10. Responsive ---------- */
+
+/* tablets */
+@media (max-width: 900px) {
+  /* the menu links get their own row under the logo and the music */
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .animal-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  /* 9 cards in 2 columns: the last one takes the whole row,
+     with the picture on the left and the text on the right */
+  .animal-card:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .animal-card:last-child figure,
+  .animal-card:last-child .card-body {
+    flex: 1;
+  }
+
+  .animal-card:last-child .card-body {
+    align-self: center;
+  }
+
+  .game-panel {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 34px;
+    padding: 36px;
+  }
+
+  .keyboard kbd {
+    width: 54px;
+    height: 58px;
+  }
+
+  .keyboard .space-key {
+    width: 300px;
+  }
+
+  .game-hud {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .hud-message {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* phones */
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .top-nav {
+    justify-content: center;
+    padding: 16px 4%;
+  }
+
+  .nav-links {
+    gap: 22px;
+  }
+
+  .hero {
+    min-height: 88vh;
+  }
+
+  .hero-leaf-2 {
+    display: none;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .animals {
+    padding: 30px 4% 70px;
+  }
+
+  .animal-grid {
+    gap: 14px;
+  }
+
+  .animal-card {
+    --card-radius: 18px;
+  }
+
+  .card-body {
+    padding: 12px 14px 18px;
+  }
+
+  .card-body h3 {
+    font-size: 1.3rem;
+    gap: 6px;
+  }
+
+  .call {
+    font-size: 0.62rem;
+    padding: 2px 8px;
+  }
+
+  /* short cards on small screens: the fun fact is hidden */
+  .fact {
+    display: none;
+  }
+
+  .key-badge {
+    width: 36px;
+    height: 36px;
+    top: 10px;
+    left: 10px;
+    font-size: 1.15rem;
+  }
+
+  .play-count {
+    top: 12px;
+    right: 10px;
+    font-size: 0.75rem;
+  }
+
+  .game-panel {
+    padding: 26px 20px;
+    border-radius: 24px;
+  }
+
+  .score-value {
+    font-size: 2rem;
+  }
+
+  .score-label {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+  }
+
+  .hero-leaf-1 {
+    width: 140px;
+    left: -70px;
+  }
+
+  .hero-leaf-3 {
+    width: 160px;
+    right: -90px;
+  }
+
+  /* keyboard keys shrink with the screen width */
+  .keyboard {
+    padding: 16px 8px;
+    gap: 6px;
+  }
+
+  .kb-row {
+    gap: 4px;
+  }
+
+  .kb-row:nth-child(2) { margin-left: 12px; }
+  .kb-row:nth-child(3) { margin-left: 24px; }
+
+  .keyboard kbd {
+    width: 8.4vw;
+    height: 12vw;
+    border-radius: 7px;
+    font-size: 1rem;
+  }
+
+  .keyboard kbd small {
+    display: none;
+  }
+
+  .keyboard .wide-key {
+    width: 22vw;
+  }
+
+  .keyboard .space-key {
+    width: 56vw;
+  }
+
+  .keyboard .wide-key small,
+  .keyboard .space-key small {
+    display: block;
+  }
+
+  .game-hud {
+    bottom: 10px;
+    padding: 12px 14px;
+  }
+
+  /* the message comes before the buttons */
+  .hud-actions {
+    order: 4;
+    width: 100%;
+  }
+
+  .hud-actions .btn {
+    flex: 1;
+  }
+}
