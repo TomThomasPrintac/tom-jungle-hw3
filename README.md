@@ -17,6 +17,7 @@ so if the music can't start by itself, a short "Enter the jungle" screen appears
 - `script.js` - all the behaviour: variables, functions, loops, conditions and event listeners
 - `images/` - animal photos, the background photo and a leaf drawing (SVG) made for this site
 - `sounds/` - one sound per animal and the background music
+- `תרגיל בית מספר 3 - הגשה.docx` - the submission document with the link to the live site
 
 ## The animals and their keys
 
